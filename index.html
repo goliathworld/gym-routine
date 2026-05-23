@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0a">
+<title>Home Dumbbell Program</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --bg:#0a0a0a;--text:#e8e4de;--muted:#7a7568;--card:#13120f;--border:#1e1c18;--border-lt:#1a1814;--accent:#c9a96e;--done-bg:#0d0c0a;--tab-active-bg:#e8e4de;--tab-active-text:#0a0a0a;--tab-border:#2a2824;--footer:#3a3730;--accent-fade:#c9a96e33;--note:#5c5849; }
+  .light { --bg:#f5f2ec;--text:#1a1814;--muted:#7a7568;--card:#ffffff;--border:#e0dbd2;--border-lt:#eae5dd;--accent:#9a7b3f;--done-bg:#f0ede6;--tab-active-bg:#1a1814;--tab-active-text:#f5f2ec;--tab-border:#d4cfc5;--footer:#c4bfb5;--accent-fade:#9a7b3f22;--note:#9a9488; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Courier New',Courier,monospace;background:var(--bg);color:var(--text);min-height:100vh;transition:background .35s,color .35s;-webkit-tap-highlight-color:transparent}
+  .container{max-width:640px;margin:0 auto;padding:20px 16px}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+  .subtitle{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  h1{font-size:26px;font-weight:700;line-height:1.15;color:var(--text);font-family:inherit}
+  .tagline{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .toggle{margin-top:4px;width:52px;height:28px;border-radius:14px;border:1px solid var(--border);background:var(--tab-border);cursor:pointer;position:relative;flex-shrink:0;transition:background .3s,border-color .3s}
+  .toggle-dot{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;transition:left .3s,background .3s;display:flex;align-items:center;justify-content:center;font-size:11px}
+  .dark .toggle-dot{left:3px;background:#e8e4de}
+  .light .toggle-dot{left:25px;background:#1a1814;color:#f5f2ec}
+  .tabs{display:flex;gap:4px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .tab{flex:1 0 auto;min-width:56px;padding:10px 6px;font-size:10px;font-family:inherit;font-weight:400;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--tab-border);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;text-align:center;line-height:1.3}
+  .tab.active{font-weight:700;border-color:var(--tab-active-bg);background:var(--tab-active-bg);color:var(--tab-active-text)}
+  .tab-icon{font-size:16px;margin-bottom:2px}
+  .day-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+  .day-info{border-left:3px solid var(--accent);padding-left:14px}
+  .day-label{font-size:18px;font-weight:700;margin-bottom:2px}
+  .day-focus{font-size:12px;color:var(--muted)}
+  .day-progress{font-size:11px;color:var(--accent);margin-top:6px;font-weight:600}
+  .day-progress.done{color:#5a9a5a}
+  .reset-btn{padding:6px 12px;font-size:10px;font-family:inherit;font-weight:600;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;flex-shrink:0;margin-top:2px}
+  .reset-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .block{margin-bottom:14px;border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:opacity .3s}
+  .block.resetting{opacity:.3}
+  .block-header{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--card);border:none;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:background .3s}
+  .block-time{font-size:11px;color:var(--muted);font-weight:400}
+  .exercise{padding:10px 14px;cursor:pointer;transition:opacity .2s,background .2s}
+  .exercise.done{opacity:.4;background:var(--done-bg)}
+  .exercise+.exercise{border-top:1px solid var(--border-lt)}
+  .ex-name{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--text)}
+  .ex-name.done{text-decoration:line-through}
+  .ex-meta{font-size:11px;color:var(--muted);line-height:1.5}
+  .ex-tempo{color:var(--accent);margin-left:8px}
+  .ex-note{font-size:11px;color:var(--note);margin-top:4px;font-style:italic;line-height:1.4}
+  .info-box{margin-top:20px;padding:12px 14px;background:var(--card);border-radius:6px;border:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.5;transition:background .3s,border-color .3s}
+  .info-box strong{color:var(--accent)}
+  .prog-btn{width:100%;margin-top:12px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;display:flex;justify-content:space-between;transition:background .3s,border-color .3s}
+  .prog-btn.open{border-radius:6px 6px 0 0}
+  .prog-body{padding:12px 14px;background:var(--done-bg);border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;transition:background .3s,border-color .3s}
+  .prog-item{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;padding-left:12px;border-left:2px solid var(--accent)}
+  .prog-item:last-child{margin-bottom:0}
+  .notes-box{margin-top:20px;padding:14px;background:var(--card);border-radius:6px;border:1px solid var(--accent-fade);transition:background .3s,border-color .3s}
+  .notes-title{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px}
+  .notes-body{font-size:11px;color:var(--muted);line-height:1.7}
+  .notes-body div{margin-bottom:4px}
+  .notes-body div:last-child{margin-bottom:0}
+  .footer{margin-top:20px;font-size:10px;color:var(--footer);text-align:center;letter-spacing:2px;text-transform:uppercase;padding-bottom:20px}
+  .exercises-container{padding:6px 0}
+  .light .exercises-container{background:#fafaf7}
+</style>
+</head>
+<body class="dark">
+<div class="container" id="app"></div>
+<script>
+const DAYS=[{day:"Monday",label:"Upper Push + Mobility",icon:"🔥",focus:"Chest, Shoulders, Triceps",blocks:[{name:"Wake-Up & Mobility",time:"5 min",exercises:[{name:"Cat-Cow",sets:"—",reps:"10 each",tempo:"Slow flow",note:"Breathe deep, open up the spine"},{name:"Band Pull-Aparts",sets:"2",reps:"15",tempo:"Controlled",note:"Retract scaps, open chest"},{name:"World's Greatest Stretch",sets:"—",reps:"5 each side",tempo:"Hold 3s each",note:"Hip opener + thoracic rotation"}]},{name:"Working Sets",time:"22 min",exercises:[{name:"DB Floor Press",sets:"3",reps:"10-12",tempo:"3-1-1",note:"Floor saves your shoulders, pause at bottom"},{name:"DB Arnold Press (seated)",sets:"3",reps:"10-12",tempo:"2-1-2",note:"Sit tall, brace core, no arching"},{name:"DB Squeeze Press",sets:"3",reps:"12-15",tempo:"2-1-2",note:"Press DBs together hard throughout"},{name:"Band Tricep Pushdowns",sets:"3",reps:"15-20",tempo:"2-0-2",note:"Anchor band high, squeeze at bottom"},{name:"DB Lateral Raise",sets:"2",reps:"15",tempo:"2-1-3",note:"Slow eccentric, light weight"}]},{name:"Cooldown",time:"3 min",exercises:[{name:"Doorway Pec Stretch",sets:"—",reps:"30s each side",tempo:"Hold",note:"Open up chest after pressing"},{name:"Cross-Body Shoulder Stretch",sets:"—",reps:"30s each",tempo:"Hold",note:"Gentle, don't force"}]}]},{day:"Tuesday",label:"Lower Body + Core",icon:"🦵",focus:"Quads, Glutes, Hamstrings, Core",blocks:[{name:"Wake-Up & Mobility",time:"5 min",exercises:[{name:"McGill Curl-Up",sets:"3",reps:"10s hold × 5",tempo:"Braced",note:"Hands under lower back, one knee bent"},{name:"Side Plank (modified if needed)",sets:"2",reps:"15-20s each",tempo:"Hold",note:"Part of McGill Big 3"},{name:"90/90 Hip Switches",sets:"—",reps:"8 each side",tempo:"Slow",note:"Internal + external rotation"}]},{name:"Working Sets",time:"22 min",exercises:[{name:"Bulgarian Split Squats (DB)",sets:"3",reps:"8-10 each",tempo:"3-1-1",note:"Your staple — go heavy, stay upright"},{name:"DB Good Mornings",sets:"3",reps:"10-12",tempo:"3-1-2",note:"Hinge with intention, DBs on shoulders"},{name:"DB Goblet Squat",sets:"3",reps:"12-15",tempo:"3-1-1",note:"Deep as comfortable, heels down"},{name:"Band-Assisted Glute Bridge",sets:"3",reps:"15",tempo:"2-2-1",note:"Band above knees, squeeze at top 2s"},{name:"Bird Dog",sets:"2",reps:"8 each side",tempo:"Hold 5s",note:"Anti-rotation core stability"}]},{name:"Cooldown",time:"3 min",exercises:[{name:"Couch Stretch",sets:"—",reps:"45s each side",tempo:"Hold",note:"Hip flexor + quad — great for IT band relief"},{name:"Figure-4 Stretch",sets:"—",reps:"30s each",tempo:"Hold",note:"Glute/piriformis release"}]}]},{day:"Wednesday",label:"Mobility + Easy Cardio",icon:"🌊",focus:"Recovery, Flexibility, Run Progression",blocks:[{name:"Full Mobility Flow",time:"15 min",exercises:[{name:"McGill Big 3 (full circuit)",sets:"2 rounds",reps:"As prescribed",tempo:"Controlled",note:"Curl-up, side plank, bird dog"},{name:"Foam Roll IT Band (or tennis ball)",sets:"—",reps:"2 min each side",tempo:"Slow",note:"Don't roll directly on pain point"},{name:"90/90 Hip Stretch + Rotation",sets:"—",reps:"8 each side",tempo:"Slow",note:"Open hips, breathe into it"},{name:"Thoracic Spine Windmill",sets:"—",reps:"8 each side",tempo:"Slow",note:"Lying on side, follow hand with eyes"},{name:"Pigeon Stretch",sets:"—",reps:"60s each side",tempo:"Hold",note:"Modified with cushion if needed"},{name:"Wall Hamstring Stretch",sets:"—",reps:"45s each",tempo:"Hold",note:"Leg up the wall, relax into it"}]},{name:"Run/Walk Progression",time:"15 min",exercises:[{name:"Walk/Run Intervals",sets:"—",reps:"See note",tempo:"Easy pace",note:"Week 1-2: Walk 3 min / Run 1 min × 4. Week 3-4: Walk 2 / Run 2. Week 5-6: Walk 1 / Run 3. Build to continuous 2km+ over 8 weeks."}]}]},{day:"Thursday",label:"Upper Pull + Mobility",icon:"💪",focus:"Back, Biceps, Rear Delts",blocks:[{name:"Wake-Up & Mobility",time:"5 min",exercises:[{name:"Cat-Cow",sets:"—",reps:"10 each",tempo:"Slow flow",note:"Same as Monday, build the habit"},{name:"Band Dislocates",sets:"2",reps:"12",tempo:"Slow",note:"Wide grip, open shoulders"},{name:"Quadruped Thoracic Rotation",sets:"—",reps:"8 each side",tempo:"Hold 3s",note:"Hand behind head, rotate and open"}]},{name:"Working Sets",time:"22 min",exercises:[{name:"DB Bent-Over Row",sets:"3",reps:"10-12",tempo:"2-1-2",note:"Hinge 45°, flat back, squeeze scaps"},{name:"DB Single-Arm Row (knee on bench/chair)",sets:"3",reps:"10 each",tempo:"2-1-2",note:"Anti-rotation benefit, great for back"},{name:"Band Face Pulls",sets:"3",reps:"15-20",tempo:"2-2-1",note:"External rotate at top, rear delt focus"},{name:"DB Hammer Curl",sets:"3",reps:"12-15",tempo:"2-1-3",note:"Slow eccentric, brachialis builder"},{name:"DB Reverse Fly (bent over)",sets:"2",reps:"15",tempo:"2-1-2",note:"Light weight, squeeze shoulder blades"}]},{name:"Cooldown",time:"3 min",exercises:[{name:"Child's Pose (wide knee)",sets:"—",reps:"45s",tempo:"Hold",note:"Decompress the spine"},{name:"Thread the Needle",sets:"—",reps:"30s each",tempo:"Hold",note:"Thoracic opener"}]}]},{day:"Friday",label:"Full Body + Core",icon:"⚡",focus:"Compound Movements, Core Stability",blocks:[{name:"Wake-Up & Mobility",time:"5 min",exercises:[{name:"World's Greatest Stretch",sets:"—",reps:"5 each side",tempo:"Hold 3s",note:"Full body opener"},{name:"Band Pull-Aparts",sets:"2",reps:"15",tempo:"Controlled",note:"Posture primer"},{name:"Hip Circles (standing)",sets:"—",reps:"10 each direction",tempo:"Controlled",note:"Open up the hip capsule"}]},{name:"Working Sets",time:"22 min",exercises:[{name:"DB Goblet Squat to Press (thruster)",sets:"3",reps:"10",tempo:"2-0-1",note:"Compound — legs + shoulders, controlled"},{name:"DB Good Mornings",sets:"3",reps:"10-12",tempo:"3-1-2",note:"Second hit this week — earn the groove"},{name:"DB Floor Press (close grip)",sets:"3",reps:"12",tempo:"3-1-1",note:"Tricep emphasis, chest secondary"},{name:"Dead-Stop Single-Arm DB Row",sets:"3",reps:"8 each",tempo:"2-1-2",note:"DB starts on floor each rep — anti-rotation pull, zero spinal compression"},{name:"Pallof Press (band)",sets:"3",reps:"10 each side",tempo:"Hold 3s",note:"Anti-rotation core, spine-safe"}]},{name:"Cooldown",time:"3 min",exercises:[{name:"Couch Stretch",sets:"—",reps:"45s each",tempo:"Hold",note:"End the week with open hips"},{name:"Supine Spinal Twist",sets:"—",reps:"30s each side",tempo:"Hold",note:"Gentle rotation, let gravity do the work"}]}]}];
+
+const TEMPO_GUIDE="Tempo reads as Eccentric-Pause-Concentric (seconds). E.g., 3-1-1 = 3s lowering, 1s pause, 1s lifting.";
+const PROGRESSION=["Weeks 1-3 — Learn the groove. Use moderate weight (60-70% of what you could handle). Perfect your tempo and breathing.","Weeks 4-6 — Push it. Increase weight on compounds by 5 lbs or add 1-2 reps per set. Keep tempo strict.","Weeks 7-9 — Intensity block. Drop reps to 8-10 on compounds, go heavier. Add a band to goblet squats / bridges.","Week 10 — Deload. Cut volume in half, keep mobility work. Let your body recover."];
+
+let state={
+  mode:localStorage.getItem('gym-mode')||'dark',
+  activeDay:0,
+  expandedBlocks:{},
+  completedExercises:JSON.parse(localStorage.getItem('gym-completed')||'{}'),
+  showProgression:false
+};
+
+function saveCompleted(){localStorage.setItem('gym-completed',JSON.stringify(state.completedExercises))}
+function saveMode(){localStorage.setItem('gym-mode',state.mode)}
+
+function render(){
+  document.body.className=state.mode;
+  const d=DAYS[state.activeDay];
+  let completed=0,total=0;
+  d.blocks.forEach((b,bi)=>{b.exercises.forEach((_,ei)=>{total++;if(state.completedExercises[`${state.activeDay}-${bi}-${ei}`])completed++})});
+  const allDone=completed===total&&total>0;
+
+  let html=`<div class="header"><div><div class="subtitle">5-Day Program · 30 Min Sessions</div><h1>Home Dumbbell Program</h1><div class="tagline">NuoBell 55 lb DBs + Bands · Back-safe · Mobility-first</div></div><button class="toggle" onclick="toggleMode()" aria-label="Toggle theme"><div class="toggle-dot">${state.mode==='dark'?'☀':'☾'}</div></button></div>`;
+
+  html+=`<div class="tabs">`;
+  DAYS.forEach((dy,i)=>{html+=`<button class="tab${state.activeDay===i?' active':''}" onclick="setDay(${i})"><div class="tab-icon">${dy.icon}</div>${dy.day.slice(0,3)}</button>`});
+  html+=`</div>`;
+
+  html+=`<div class="day-header"><div class="day-info"><div class="day-label">${d.label}</div><div class="day-focus">${d.focus}</div><div class="day-progress${allDone?' done':''}">${allDone?'✓ Day complete!':`${completed}/${total} completed`}</div></div>`;
+  if(completed>0)html+=`<button class="reset-btn" onclick="resetDay(${state.activeDay})">↺ Reset</button>`;
+  html+=`</div>`;
+
+  d.blocks.forEach((block,bi)=>{
+    const bk=`${state.activeDay}-${bi}`;
+    const expanded=state.expandedBlocks[bk]!==false;
+    html+=`<div class="block"><button class="block-header" onclick="toggleBlock(${state.activeDay},${bi})"><span>${block.name}</span><span class="block-time">${block.time} ${expanded?'▾':'▸'}</span></button>`;
+    if(expanded){
+      html+=`<div class="exercises-container">`;
+      block.exercises.forEach((ex,ei)=>{
+        const ek=`${state.activeDay}-${bi}-${ei}`;
+        const done=state.completedExercises[ek];
+        const meta=ex.sets!=='—'?`${ex.sets} × ${ex.reps}`:ex.reps;
+        html+=`<div class="exercise${done?' done':''}" onclick="toggleEx(${state.activeDay},${bi},${ei})"><div class="ex-name${done?' done':''}">${done?'✓ ':''}${ex.name}</div><div class="ex-meta">${meta}${ex.tempo?`<span class="ex-tempo">Tempo: ${ex.tempo}</span>`:''}</div><div class="ex-note">${ex.note}</div></div>`;
+      });
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+
+  html+=`<div class="info-box"><strong>Tempo Guide:</strong> ${TEMPO_GUIDE}</div>`;
+
+  html+=`<button class="prog-btn${state.showProgression?' open':''}" onclick="toggleProg()"><span>10-Week Progression Plan</span><span style="color:var(--muted)">${state.showProgression?'▾':'▸'}</span></button>`;
+  if(state.showProgression){
+    html+=`<div class="prog-body">`;
+    PROGRESSION.forEach(p=>{html+=`<div class="prog-item">${p}</div>`});
+    html+=`</div>`;
+  }
+
+  html+=`<div class="notes-box"><div class="notes-title">Program Notes</div><div class="notes-body"><div>→ Every session starts with mobility. This is your rehab AND warm-up.</div><div>→ Good mornings replace deadlifts. If any exercise flares your back, drop it.</div><div>→ Rest 60-90s between working sets. Superset mobility exercises where possible.</div><div>→ Wednesday is sacred — mobility + run progression. Don't skip it.</div><div>→ Tap any exercise to mark it done. Hit Reset to clear a day.</div><div>→ Your progress is saved automatically between sessions.</div></div></div>`;
+
+  html+=`<div class="footer">Built for you · Mobility first · Pain free gains</div>`;
+  document.getElementById('app').innerHTML=html;
+}
+
+function toggleMode(){state.mode=state.mode==='dark'?'light':'dark';saveMode();render()}
+function setDay(i){state.activeDay=i;render()}
+function toggleBlock(d,b){const k=`${d}-${b}`;state.expandedBlocks[k]=state.expandedBlocks[k]===false?true:false;render()}
+function toggleEx(d,b,e){const k=`${d}-${b}-${e}`;state.completedExercises[k]=!state.completedExercises[k];if(!state.completedExercises[k])delete state.completedExercises[k];saveCompleted();render()}
+function resetDay(d){DAYS[d].blocks.forEach((block,bi)=>{block.exercises.forEach((_,ei)=>{delete state.completedExercises[`${d}-${bi}-${ei}`]})});saveCompleted();render()}
+function toggleProg(){state.showProgression=!state.showProgression;render()}
+
+render();
+</script>
+</body>
+</html>
