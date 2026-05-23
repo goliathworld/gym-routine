@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <title>Home Dumbbell Program</title>
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
 <style>
   :root { --bg:#0a0a0a;--text:#e8e4de;--muted:#7a7568;--card:#13120f;--border:#1e1c18;--border-lt:#1a1814;--accent:#c9a96e;--done-bg:#0d0c0a;--tab-active-bg:#e8e4de;--tab-active-text:#0a0a0a;--tab-border:#2a2824;--footer:#3a3730;--accent-fade:#c9a96e33;--note:#5c5849; }
   .light { --bg:#f5f2ec;--text:#1a1814;--muted:#7a7568;--card:#ffffff;--border:#e0dbd2;--border-lt:#eae5dd;--accent:#9a7b3f;--done-bg:#f0ede6;--tab-active-bg:#1a1814;--tab-active-text:#f5f2ec;--tab-border:#d4cfc5;--footer:#c4bfb5;--accent-fade:#9a7b3f22;--note:#9a9488; }
@@ -140,5 +141,6 @@ function toggleProg(){state.showProgression=!state.showProgression;render()}
 
 render();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 </body>
 </html>
